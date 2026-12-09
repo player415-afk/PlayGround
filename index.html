@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2238%22 fill=%22%23b8d49a%22/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#070b0b" />
+  <title>The Last Light — A 3D Horror Game</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <section id="title-screen" class="screen visible">
+      <div class="title-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span> AN INTERACTIVE NIGHTMARE <span class="eyebrow-line"></span></p>
+        <h1>THE LAST<br /><em>LIGHT</em></h1>
+        <p class="title-copy">Three places. Three things that should not exist.<br />Find the lost lights. Get out before they find you.</p>
+        <button id="start-button" class="primary-button">ENTER THE DARK <span>↗</span></button>
+        <div class="title-controls"><span>WASD <b>MOVE</b></span><i></i><span>MOUSE <b>LOOK</b></span><i></i><span>SHIFT <b>RUN</b></span></div>
+      </div>
+      <div class="title-side-note">FIELD NOTES · 01—03</div>
+      <div class="title-bottom"><span>NO SIGNAL, NO RESCUE</span><span>USE HEADPHONES</span></div>
+    </section>
+    <section id="briefing" class="screen modal-screen">
+      <div class="brief-card">
+        <p id="brief-kicker" class="eyebrow">FIELD NOTE 01</p>
+        <h2 id="brief-title">The Blackwood</h2>
+        <p id="brief-copy">The trees are closer together than they were yesterday. Find three lights and follow the old path out.</p>
+        <div class="brief-rule"></div>
+        <p id="brief-warning" class="warning-copy">THE STALKER ONLY MOVES WHEN YOU LOOK AWAY.</p>
+        <button id="continue-button" class="primary-button">STEP INTO THE DARK <span>↗</span></button>
+      </div>
+    </section>
+    <section id="end-screen" class="screen modal-screen">
+      <div class="brief-card end-card">
+        <p class="eyebrow" id="end-kicker">THE DARK TAKES YOU</p>
+        <h2 id="end-title">Lost in the woods.</h2>
+        <p id="end-copy">Something found you first.</p>
+        <button id="end-button" class="primary-button">TRY AGAIN <span>↗</span></button>
+      </div>
+    </section>
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="level-label"><span class="small-label">LOCATION</span><strong id="hud-level">THE BLACKWOOD</strong></div>
+        <div class="objective"><span class="objective-icon">✧</span><strong id="orb-count">00 <small>/ 03</small></strong><span class="small-label">LOST LIGHTS</span></div>
+        <div class="threat-wrap"><span class="small-label">PRESENCE</span><div class="threat-meter"><i id="threat-meter-fill"></i></div></div>
+      </div>
+      <div id="center-message" class="center-message"></div>
+      <div class="crosshair"><i></i><b></b></div>
+      <div class="hud-bottom"><span id="hint-text">FIND THE LIGHTS</span><span class="desktop-hint">WASD MOVE <b>·</b> SHIFT RUN <b>·</b> ESC PAUSE</span><span class="mobile-hint">MOVE · DRAG TO LOOK</span></div>
+      <div id="touch-pad" class="touch-pad"><div class="touch-stick"><i></i></div></div>
+      <button id="run-button" class="run-button">RUN</button>
+    </div>
+    <div id="pause-pill" class="pause-pill hidden">PAUSED <span>PRESS ESC TO RETURN</span></div>
+  </main>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
