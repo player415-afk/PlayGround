@@ -52,8 +52,9 @@
       <div id="center-message" class="center-message"></div>
       <div class="crosshair"><i></i><b></b></div>
       <div class="hud-bottom"><span id="hint-text">FIND THE LIGHTS</span><span class="desktop-hint">WASD MOVE <b>·</b> SHIFT RUN <b>·</b> ESC PAUSE</span><span class="mobile-hint">MOVE · DRAG TO LOOK</span></div>
-      <div id="touch-pad" class="touch-pad"><div class="touch-stick"><i></i></div></div>
+      <div id="touch-pad" class="touch-pad" role="group" aria-label="Movement joystick"><div class="touch-stick"><i></i></div></div>
       <button id="run-button" class="run-button">RUN</button>
+      <button id="flashlight-button" class="flashlight-button" aria-label="Toggle flashlight" aria-pressed="false"><span class="flashlight-icon">◉</span><span>FLASHLIGHT</span></button>
     </div>
     <div id="pause-pill" class="pause-pill hidden">PAUSED <span>PRESS ESC TO RETURN</span></div>
   </main>

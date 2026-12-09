@@ -25,7 +25,7 @@ const levels = [
 
 const game = {
   state: 'title', levelIndex: 0, sceneObjects: [], obstacles: [], orbs: [], monster: null, exit: null,
-  player: new THREE.Vector3(0, 0, 0), yaw: 0, pitch: 0, keys: {}, joystick: { x: 0, y: 0 },
+  player: new THREE.Vector3(0, 0, 0), yaw: 0, pitch: 0, keys: {}, joystick: { x: 0, y: 0 }, flashlight: false, flashlightLight: null,
   dragging: false, lastTouch: null, runTouch: false, elapsed: 0, collected: 0, threat: 0,
   lastNoise: new THREE.Vector3(), noiseTimer: 0, messageTimer: 0, heartbeatTimer: 0, bob: 0, gameClock: 0,
 };
@@ -219,6 +219,15 @@ function buildLevel(index) {
   buildExit(config, config.exit[0], config.exit[1]);
   buildMonster(config, config.hunter[0], config.hunter[1]);
   game.player.set(config.start[0], 0, config.start[1]); game.yaw = 0; game.pitch = 0;
+  game.flashlight = false;
+  if (game.flashlightLight) scene.remove(game.flashlightLight);
+  game.flashlightLight = new THREE.SpotLight(config.accent, 0, 14, .34, .55, 1.35);
+  game.flashlightLight.position.set(0, 1.55, 0);
+  game.flashlightLight.target.position.set(0, 0, -2);
+  camera.add(game.flashlightLight);
+  camera.add(game.flashlightLight.target);
+  $('flashlight-button').classList.remove('active');
+  $('flashlight-button').setAttribute('aria-pressed', 'false');
   camera.position.set(game.player.x, 1.62, game.player.z); camera.rotation.set(0, 0, 0);
   game.collected = 0; game.threat = 0; game.lastNoise.copy(game.player); game.noiseTimer = 0; game.elapsed = 0;
   $('hud-level').textContent = config.name; $('orb-count').innerHTML = '00 <small>/ 03</small>';
@@ -462,6 +471,18 @@ const runButton = $('run-button');
 runButton.addEventListener('pointerdown', (event) => { event.preventDefault(); runButton.setPointerCapture(event.pointerId); game.runTouch = true; runButton.classList.add('active'); });
 function stopRun() { game.runTouch = false; runButton.classList.remove('active'); }
 runButton.addEventListener('pointerup', stopRun); runButton.addEventListener('pointercancel', stopRun); runButton.addEventListener('lostpointercapture', stopRun);
+const flashlightButton = $('flashlight-button');
+flashlightButton.addEventListener('click', () => {
+  if (game.state !== 'playing') return;
+  game.flashlight = !game.flashlight;
+  if (game.flashlightLight) game.flashlightLight.intensity = game.flashlight ? 2.25 : 0;
+  flashlightButton.classList.toggle('active', game.flashlight);
+  flashlightButton.setAttribute('aria-pressed', String(game.flashlight));
+  sound(game.flashlight ? 680 : 420, .09, 'square', .025);
+});
+window.addEventListener('keydown', (event) => {
+  if (event.code === 'KeyF' && game.state === 'playing') flashlightButton.click();
+});
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
