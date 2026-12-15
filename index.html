@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#dceff5">
+    <title>Snowman Stack — Build the perfect balance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Snowman Stack home">
+          <span class="brand-mark" aria-hidden="true">❄</span>
+          <span>snowday<span class="brand-dot">.</span></span>
+        </a>
+        <div class="season-tag"><span></span> WINTER CHALLENGE</div>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <div>
+          <p class="eyebrow">A LITTLE BALANCE, A LOT OF SNOW</p>
+          <h1 id="game-title">Snowman <span>Stack</span></h1>
+        </div>
+        <p class="intro-copy">One wobbly snowball is all it takes.<br>Can you build the perfect snowman?</p>
+      </section>
+
+      <section class="game-card" aria-label="Snowman stacking game">
+        <div class="hud">
+          <div class="stat score-stat"><span class="stat-icon">✦</span><div><span class="stat-label">SCORE</span><strong id="score">0000</strong></div></div>
+          <div class="stat stack-stat"><span class="stat-icon">☃</span><div><span class="stat-label">SNOWBALLS</span><strong id="stack-count">0 <small>/ 6</small></strong></div></div>
+          <div class="stat best-stat"><span class="stat-icon">♛</span><div><span class="stat-label">BEST</span><strong id="best">0000</strong></div></div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="game" width="900" height="590" aria-label="A snowy clearing where you stack snowballs onto a snowman"></canvas>
+          <div class="stage-shade" aria-hidden="true"></div>
+          <div class="start-card" id="start-card">
+            <div class="start-sparkle" aria-hidden="true">✳</div>
+            <p class="card-kicker">YOUR WINTER MASTERPIECE</p>
+            <h2>Stack it just right.</h2>
+            <p>Match the snowball's <b>size</b> and <b>center</b> to the guides. One bad fit and the whole thing tumbles!</p>
+            <button class="primary-button" id="start-button">Let’s build <span>→</span></button>
+            <div class="key-hint">or press <kbd>SPACE</kbd> to drop</div>
+          </div>
+          <div class="result-card hidden" id="result-card" aria-live="polite">
+            <div class="result-icon" id="result-icon">☃</div>
+            <p class="card-kicker" id="result-kicker">OH, SNOW!</p>
+            <h2 id="result-title">What a tumble!</h2>
+            <p id="result-message">Every great snowman starts with a little wobble.</p>
+            <div class="final-score"><span>YOUR SCORE</span><strong id="final-score">0000</strong></div>
+            <button class="primary-button" id="again-button">Build again <span>↻</span></button>
+          </div>
+          <div class="toast hidden" id="toast" aria-live="polite"></div>
+          <div class="aim-readout" id="aim-readout" aria-live="polite">
+            <span class="aim-pill" id="size-status"><i></i> SIZE</span>
+            <span class="aim-pill" id="center-status"><i></i> CENTER</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="tip"><span class="tip-icon">✧</span><span id="tip-text">Watch the guides — wait for <b>both</b> to turn mint!</span></div>
+          <button class="drop-button" id="drop-button" disabled><span class="drop-snow">❄</span> DROP SNOWBALL <kbd>SPACE</kbd></button>
+        </div>
+      </section>
+      <footer class="footer"><span>❄</span> Keep it centered. Keep it cozy. <span>❄</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
